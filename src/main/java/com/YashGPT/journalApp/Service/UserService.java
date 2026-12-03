@@ -58,5 +58,9 @@ public void createAdmin(User user) {
    user.setPassword(passwordEncoder.encode(user.getPassword()));
    user.setRoles(Arrays.asList("ROLE_ADMIN"));
    userRepo.save(user);
+}
+
+public String encodePassword(String rawPassword) {
+   return passwordEncoder.encode(rawPassword);
 } 
 }

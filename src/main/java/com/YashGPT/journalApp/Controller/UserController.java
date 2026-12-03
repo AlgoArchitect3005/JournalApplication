@@ -43,16 +43,18 @@ public class UserController {
    }
 
    // Add endpoint to update user information
-   @PutMapping 
-   public ResponseEntity<?> updateUser( @RequestBody User user){
+   @PutMapping
+   public ResponseEntity<?> updateUser(@RequestBody User user) {
       Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-         String username = authentication.getName();
-      User userInDb = userServ.getUserByUsername(username);   
-      if(userInDb != null){
+      String username = authentication.getName();
+      User userInDb = userServ.getUserByUsername(username);
+      if (userInDb != null) {
          userInDb.setUsername(user.getUsername());
-         userInDb.setPassword(user.getPassword());
-         userServ.saveNewUser(userInDb);
-      }   
+         if (user.getPassword() != null && !user.getPassword().isBlank()) {
+            userInDb.setPassword(userServ.encodePassword(user.getPassword()));
+         }
+         userServ.saveUser(userInDb);
+      }
       return new ResponseEntity<>(HttpStatus.NO_CONTENT);
    }   
 
