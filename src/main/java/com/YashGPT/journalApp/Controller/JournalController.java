@@ -5,7 +5,6 @@ import com.YashGPT.journalApp.Entity.User;
 import com.YashGPT.journalApp.Service.JournalService;
 import com.YashGPT.journalApp.Service.UserService;
 
-import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +40,7 @@ public class JournalController {
 
     @GetMapping("/id/{id}")
     public ResponseEntity<JournalEntries> getJournalEntryById(
-            @PathVariable ObjectId id) {
+            @PathVariable String id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
         User user = userServices.getUserByUsername(username);
@@ -71,7 +70,7 @@ public class JournalController {
 
     @PutMapping("/id/{id}")
     public ResponseEntity<?> updateJournalEntry(
-            @PathVariable ObjectId id,
+            @PathVariable String id,
             @RequestBody JournalEntries entry) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
@@ -95,7 +94,7 @@ public class JournalController {
     }
   
     @DeleteMapping("/id/{id}")
-    public ResponseEntity<?> deleteJournalEntry(@PathVariable ObjectId id) {
+    public ResponseEntity<?> deleteJournalEntry(@PathVariable String id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
         boolean removed = journalServices.deleteEntry(id, username);

@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -39,7 +38,7 @@ private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
  }
 
  //To get user by id
-public Optional<User> findById(ObjectId id){
+public Optional<User> findById(String id){
    return userRepo.findById(id);
 }
 

@@ -3,7 +3,6 @@ package com.YashGPT.journalApp.Service;
 import com.YashGPT.journalApp.Entity.JournalEntries;
 import com.YashGPT.journalApp.Entity.User;
 import com.YashGPT.journalApp.Repository.JournalRepository;
-import org.bson.types.ObjectId;
 import java.util.Optional;
 
 import java.time.LocalDate;
@@ -28,7 +27,7 @@ public class JournalService {
     }
 
     // get journal entry by id
-    public Optional<JournalEntries> findById(ObjectId id) {
+    public Optional<JournalEntries> findById(String id) {
         return journalRepository.findById(id);
     }
 
@@ -55,7 +54,7 @@ public class JournalService {
     }
 
     // update journal entry
-    public void updateEntry(ObjectId id, JournalEntries entry) {
+    public void updateEntry(String id, JournalEntries entry) {
         if (journalRepository.existsById(id)) {
             entry.setId(id);
             journalRepository.save(entry);
@@ -64,7 +63,7 @@ public class JournalService {
 
     // delete journal entry
     //@Transactional
-    public boolean deleteEntry(ObjectId id, String username) {
+    public boolean deleteEntry(String id, String username) {
         boolean removed = false;
         try{
             User user = userServices.getUserByUsername(username);

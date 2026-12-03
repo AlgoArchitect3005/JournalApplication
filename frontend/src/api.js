@@ -1,15 +1,6 @@
 const BASE = '/journalApp';
 const CREDS_KEY = 'journal_creds';
 
-// Helper to extract string ID from MongoDB ObjectId object
-export function getIdString(id) {
-  if (typeof id === 'string') return id;
-  if (id && typeof id === 'object') {
-    return id.$oid || id.toString();
-  }
-  return '';
-}
-
 export function getCreds() {
   return localStorage.getItem(CREDS_KEY);
 }
