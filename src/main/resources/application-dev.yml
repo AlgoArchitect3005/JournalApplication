@@ -6,10 +6,12 @@ spring:
       database: journaldb
       auto-index-creation: true
 
-
 server:
   port: 8081
 
+Weather:
+  api:
+    key: YOUR_OPENWEATHERMAP_API_KEY_HERE
 
 logging:
   level:
