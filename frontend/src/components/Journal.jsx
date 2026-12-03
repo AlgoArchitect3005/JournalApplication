@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api, getIdString } from '../api.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -22,7 +22,7 @@ export default function Journal() {
 
   const remove = async (id) => {
     if (!window.confirm('Delete this entry?')) return;
-    await api.deleteEntry(id);
+    await api.deleteEntry(getIdString(id));
     load();
   };
 
@@ -58,7 +58,7 @@ export default function Journal() {
       ) : (
         <div className="entry-grid">
           {filtered.map((e) => (
-            <article key={e.id} className="paper-card" onClick={() => setEditing(e)}>
+            <article key={getIdString(e.id)} className="paper-card" onClick={() => setEditing(e)}>
               <div className="paper-card-head">
                 <h3>{e.title || 'Untitled'}</h3>
                 <span className="paper-date">{e.date || ''}</span>
@@ -66,7 +66,7 @@ export default function Journal() {
               <p className="paper-preview">{e.content}</p>
               <div className="paper-actions" onClick={(ev) => ev.stopPropagation()}>
                 <button className="btn-small" onClick={() => setEditing(e)}>Edit</button>
-                <button className="btn-small danger" onClick={() => remove(e.id)}>Delete</button>
+                <button className="btn-small danger" onClick={() => remove(getIdString(e.id))}>Delete</button>
               </div>
             </article>
           ))}
@@ -88,7 +88,7 @@ export default function Journal() {
 }
 
 function EntryEditor({ entry, onClose, onSaved }) {
-  const isNew = !entry.id;
+  const isNew = !getIdString(entry.id);
   const [title, setTitle] = useState(entry.title || '');
   const [content, setContent] = useState(entry.content || '');
   const [date, setDate] = useState(entry.date || today());
@@ -101,7 +101,7 @@ function EntryEditor({ entry, onClose, onSaved }) {
     try {
       const payload = { title, content, date };
       if (isNew) await api.createEntry(payload);
-      else await api.updateEntry(entry.id, payload);
+      else await api.updateEntry(getIdString(entry.id), payload);
       onSaved();
     } catch (err) {
       setError('Could not save entry.');
